@@ -223,6 +223,18 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .va .figs small{font:600 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:1}
 @media(max-width:900px){.va .hgrid{grid-template-columns:1fr}.va .stagedeck{order:-1;padding:14px 0 10px 34px}.va .stagedeck .art.sl{display:block;width:46%}}
 @media(max-width:600px){.va .figs{grid-template-columns:repeat(2,1fr)}.va .figs div+div::before{display:none}.va h1{font-size:clamp(40px,12vw,64px)}}
+
+.va .vhero{background:radial-gradient(55% 80% at 85% 0%,#e1251b55,transparent 70%),radial-gradient(40% 70% at 10% 0%,#ffb40030,transparent 70%),linear-gradient(#0d0d10,#060607);color:#f3efe6;position:relative;overflow:hidden}
+.va .vhero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff05 0 2px,transparent 2px 9px);pointer-events:none}
+.va .vhero h2{font:400 clamp(44px,6.4vw,88px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;text-shadow:0 4px 0 #e1251b}
+.va .vhero .kick{opacity:.75}
+.va .vcard{background:#ffffff0d;border:1px solid #ffffff22;border-top:4px solid #e1251b;border-radius:6px}
+.va .vcard:nth-child(2){border-top-color:#ffb400}
+.va .vcard .num{font:400 clamp(38px,5vw,62px) Anton,Impact,sans-serif;color:#fff}
+.va .vcard .lab{font:600 14px Oswald,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffb400}
+.va section[data-p=valor] h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.va .vrank .p{font:400 20px Anton,Impact,sans-serif;color:#e1251b}
+.va .vtab thead th{font:600 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 </style>
 </head>
 <body class="va">
@@ -399,7 +411,7 @@ const title=r=>r.t||'sem título';
 const artist=r=>r.a||'Artista sem nome';
 const qs=r=>encodeURIComponent((r.a.replace(/^(.*), The$/,'The $1')+' '+r.t).trim());
 const spq=r=>'spotify:search:'+qs(r);
-const ytq=q=>'https://duckduckgo.com/?q='+encodeURIComponent('!ducky site:youtube.com '+q);
+const ytq=q=>'https://www.google.com/search?btnI=1&q='+encodeURIComponent('site:youtube.com '+q);
 const links=r=>`<button class="playl" data-play="${r.i}">▶ YouTube</button><a href="${spq(r)}" data-sp="${r.i}">Spotify (app)</a><a href="https://www.discogs.com/search/?q=${qs(r)}&type=release" target="_blank" rel="noopener">Discogs</a>`;
 
 /* covers: sprite sheets of SH x SH, cover r.c=[sheet,pos,deezerTitle,link] */
