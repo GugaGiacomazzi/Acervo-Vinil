@@ -39,7 +39,31 @@ header.top b{font-family:Archivo,sans-serif;font-stretch:72%;font-weight:850;fon
 .rec{transform-origin:42% 50%;transform-box:view-box}
 .spin .rec,.spin .lbl{animation:spin 1.3s cubic-bezier(.3,.1,.2,1)}
 @keyframes spin{to{rotate:720deg}}
-@media(prefers-reduced-motion:reduce){.spin .rec,.spin .lbl{animation:none}}
+@keyframes rot{to{rotate:360deg}}
+.deck.playing .rec,.deck.playing .lbl{animation:rot 1.8s linear infinite}
+.arm{transform-origin:500px 92px;transform-box:view-box;transition:rotate 1s ease}
+.deck.playing .arm{rotate:13deg}
+#now{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;background:#0d0f17;color:#fff;border-radius:999px;padding:8px 8px 8px 8px;box-shadow:0 10px 30px #0008;max-width:min(440px,calc(100vw - 32px))}
+#now[hidden]{display:none!important}
+body:has(#now:not([hidden])){padding-bottom:90px}
+#now .md{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle,#121214 0 30%,transparent 31%),repeating-radial-gradient(circle,#18181b 0 2px,#26262b 2px 3px);animation:rot 1.8s linear infinite}
+#now .mdl{width:24px;height:24px;border-radius:50%;background-color:#e5482f;background-position:center;background-size:cover}
+#now .ni{min-width:0;flex:1;padding-inline:4px}
+#now .ni b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now .ni span{display:block;font-size:13px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#now .nb{width:44px;height:44px;border-radius:50%;flex:none;border:1px solid #ffffff33;background:#ffffff14;color:#fff;display:grid;place-items:center;font-size:17px;cursor:pointer;text-decoration:none}
+#now .nb:hover{background:#ffffff2a}
+.nbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:18px}
+.nbc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.nbh{display:flex;gap:12px;align-items:center}
+.nbp{width:72px;height:72px;border-radius:50%;flex:none;background:var(--line) center/cover;display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:850;font-size:26px;color:var(--soft)}
+.nbh b{font-size:18px;display:block;line-height:1.15}
+.nbh span{font-size:14px;color:var(--soft)}
+.nbc p{margin:0;font-size:15px}
+.nbl{font-size:14px;color:var(--soft)}
+.nbl button{background:none;border:0;padding:0;color:var(--nac);font:inherit;text-decoration:underline;cursor:pointer}
+.nbc .ctrl{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.spin .rec,.spin .lbl,.deck.playing .rec,.deck.playing .lbl,#now .md{animation:none}}
 .lbl{position:absolute;left:42%;top:50%;width:24%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:grid;place-content:center;text-align:center;padding:8%;color:#111;pointer-events:none;background-color:#e5482f}
 .lbl.cv{padding:0}
 .lbl b{font-family:Archivo,sans-serif;font-stretch:70%;font-weight:850;font-size:clamp(10px,1.35vw,16px);line-height:1.05;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -174,7 +198,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <header class="top">
   <b>Acervo de Vinis</b>
   <nav class="tabs" role="tablist" aria-label="Seções" id="tabs">
-    <button role="tab" data-t="inicio">Início</button><button role="tab" data-t="catalogo">Catálogo</button><button role="tab" data-t="artistas">Artistas</button><button role="tab" data-t="numeros">Números</button><button role="tab" data-t="valor">Valor</button><button role="tab" data-t="arrumacao">Arrumação</button>
+    <button role="tab" data-t="inicio">Início</button><button role="tab" data-t="catalogo">Catálogo</button><button role="tab" data-t="artistas">Artistas</button><button role="tab" data-t="novas">Novas bandas</button><button role="tab" data-t="numeros">Números</button><button role="tab" data-t="valor">Valor</button><button role="tab" data-t="arrumacao">Arrumação</button>
   </nav>
 </header>
 
@@ -191,8 +215,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
             <circle cx="248" cy="250" r="214" fill="#0b0b0c"/>
             <g class="rec"><circle cx="248" cy="250" r="204" fill="var(--vinyl)"/><g id="grooves"></g><circle cx="248" cy="250" r="204" fill="url(#sheen)"/></g>
             <circle cx="500" cy="92" r="34" fill="#2b2d34" stroke="#45474f"/><circle cx="500" cy="92" r="12" fill="#a9acb5"/>
-            <path d="M500 92 L520 330 Q522 372 470 392 L420 410" fill="none" stroke="#c9ccd4" stroke-width="9" stroke-linecap="round"/>
-            <rect x="398" y="398" width="40" height="24" rx="4" fill="#e6e8ee" transform="rotate(-22 418 410)"/>
+            <g class="arm"><path d="M500 92 L520 330 Q522 372 470 392 L420 410" fill="none" stroke="#c9ccd4" stroke-width="9" stroke-linecap="round"/>
+            <rect x="398" y="398" width="40" height="24" rx="4" fill="#e6e8ee" transform="rotate(-22 418 410)"/></g>
             <rect x="470" y="420" width="70" height="20" rx="10" fill="#2b2d34"/><circle cx="62" cy="438" r="12" fill="#ff6f59"/>
           </svg>
           <div class="lbl" id="lbl"><b id="lt"></b><span id="la"></span></div>
@@ -262,6 +286,14 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   </div>
 </section>
 
+<section data-p="novas" role="tabpanel" class="band" hidden>
+  <div class="wrap">
+    <div class="head"><div><h2>Novas bandas</h2><p>Bandas mais recentes com o som do acervo. Cada uma mostra de quem ela lembra na coleção; clique no nome para ver esses discos.</p></div></div>
+    <div class="chips" id="nbchips"></div>
+    <div class="nbgrid" id="nbgrid"></div>
+  </div>
+</section>
+
 <section data-p="numeros" role="tabpanel" class="band" hidden>
   <div class="wrap">
     <div class="head"><div><h2 id="th">Linha do tempo</h2><p>Discos por ano de lançamento. Clique num ano, gênero ou célula para abrir os discos no catálogo.</p></div>
@@ -326,7 +358,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <dialog id="dlg"><button class="x" id="dx" aria-label="Fechar">×</button><div class="dlg" id="dbody"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<div id="player" hidden aria-label="Player"><div class="pv" id="pv"></div><div class="pi"><b id="pt"></b><span id="ps"></span><div class="pa"><a id="psp">Abrir no Spotify</a><a id="pyt" target="_blank" rel="noopener">Outras versões no YouTube</a></div></div><button class="px" id="px" aria-label="Fechar player">×</button></div>
+<div id="now" hidden role="status"><div class="md" aria-hidden="true"><span class="mdl" id="nl"></span></div><div class="ni"><b id="nt"></b><span id="ns"></span></div><a class="nb" id="nyt" target="_blank" rel="noopener" title="Abrir de novo" aria-label="Abrir de novo">↗</a><button class="nb" id="nx" title="Parar o disco" aria-label="Parar o disco">■</button></div>
 
 <script>
 {
@@ -346,7 +378,8 @@ const title=r=>r.t||'sem título';
 const artist=r=>r.a||'Artista sem nome';
 const qs=r=>encodeURIComponent((r.a.replace(/^(.*), The$/,'The $1')+' '+r.t).trim());
 const spq=r=>'spotify:search:'+qs(r);
-const links=r=>`<button class="playl" data-play="${r.i}">▶ YouTube</button><a href="${spq(r)}">Spotify (app)</a>${r.c&&r.c[3]?`<a href="${esc(r.c[3])}" target="_blank" rel="noopener">Deezer</a>`:''}<a href="https://www.discogs.com/search/?q=${qs(r)}&type=release" target="_blank" rel="noopener">Discogs</a>`;
+const ytq=q=>'https://duckduckgo.com/?q='+encodeURIComponent('!ducky site:youtube.com '+q);
+const links=r=>`<button class="playl" data-play="${r.i}">▶ YouTube</button><a href="${spq(r)}" data-sp="${r.i}">Spotify (app)</a>${r.c&&r.c[3]?`<a href="${esc(r.c[3])}" target="_blank" rel="noopener">Deezer</a>`:''}<a href="https://www.discogs.com/search/?q=${qs(r)}&type=release" target="_blank" rel="noopener">Discogs</a>`;
 
 /* covers: sprite sheets of SH x SH, cover r.c=[sheet,pos,deezerTitle,link] */
 const covStyle=r=>{if(!r.c)return '';if(r.c[0]==='u')return `background-image:url(${encodeURI(r.c[1])});background-size:cover;background-position:center`;const p=r.c[1],x=p%SH,y=Math.floor(p/SH),k=100/(SH-1);return `background-image:url(covers/s${r.c[0]}.webp);background-size:${SH*100}% ${SH*100}%;background-position:${x*k}% ${y*k}%`};
@@ -361,13 +394,13 @@ const art=(r,small)=>r.c?`<span class="art" style="${covStyle(r)}" role="img" ar
 const sleeve=r=>`<button class="sleeve" data-i="${r.i}">${art(r)}<b>${esc(title(r))}</b><span class="m">${esc(artist(r))}${r.y?' · '+r.y:''}</span></button>`;
 
 /* tabs */
-const TABS=['inicio','catalogo','artistas','numeros','valor','arrumacao'];
+const TABS=['inicio','catalogo','artistas','novas','numeros','valor','arrumacao'];
 function go(t,push){if(!TABS.includes(t))t='inicio';document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!=t);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==t));if(push&&location.hash!='#'+t){try{history.replaceState(null,'','#'+t)}catch(e){}}if(t=='numeros')requestAnimationFrame(ychart);if(t=='artistas')requestAnimationFrame(()=>acard($('aq').value));window.scrollTo(0,0)}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)go(b.dataset.t,true)});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
 /* record dialog */
-function openRec(i){const r=D[i];if(!r)return;$('dbody').innerHTML=`<div>${art(r)}</div><div><div class="muted">${esc(artist(r))}</div><h3>${esc(title(r))}</h3><div class="chips" style="margin:12px 0">${[r.y||'ano em branco',r.o=='Nac'?'Nacional':r.o=='Imp'?'Importado':'',r.g].filter(Boolean).map(t=>`<span class="chip" style="min-height:32px;display:inline-flex;align-items:center;cursor:default">${esc(t)}</span>`).join('')}</div>${r.c&&norm(r.c[2])!=norm(r.t)?`<p class="muted" style="font-size:14px">Capa encontrada como “${esc(r.c[2])}”.</p>`:''}${!r.c?'<p class="muted" style="font-size:14px">Capa não encontrada; arte gerada pelo gênero.</p>':''}${(()=>{const x=VAL&&VBY[r.i];if(!x)return '';return `<p style="margin:6px 0;font-size:15px"><b>Valor:</b> ${x[1]!=null?R$(x[1])+' no Brasil ('+x[2]+' anúncio'+(x[2]>1?'s':'')+')':'sem anúncio no Brasil'} · ${x[3]!=null?GBP2(x[3])+' no Reino Unido ('+x[4]+' venda'+(x[4]>1?'s':'')+')':'sem venda no Reino Unido'}</p>`})()}<div class="lnk" style="margin:10px 0 16px">${links(r)}</div><div class="ctrl"><button class="btn big" data-play="${r.i}">▶ Ouvir aqui</button><button class="btn" id="dstar">${STAR.has(r.id)?'★ Tirar de Quero ouvir':'☆ Quero ouvir'}</button><button class="btn" id="dart">Ver artista</button></div></div>`;
+function openRec(i){const r=D[i];if(!r)return;$('dbody').innerHTML=`<div>${art(r)}</div><div><div class="muted">${esc(artist(r))}</div><h3>${esc(title(r))}</h3><div class="chips" style="margin:12px 0">${[r.y||'ano em branco',r.o=='Nac'?'Nacional':r.o=='Imp'?'Importado':'',r.g].filter(Boolean).map(t=>`<span class="chip" style="min-height:32px;display:inline-flex;align-items:center;cursor:default">${esc(t)}</span>`).join('')}</div>${r.c&&norm(r.c[2])!=norm(r.t)?`<p class="muted" style="font-size:14px">Capa encontrada como “${esc(r.c[2])}”.</p>`:''}${!r.c?'<p class="muted" style="font-size:14px">Capa não encontrada; arte gerada pelo gênero.</p>':''}${(()=>{const x=VAL&&VBY[r.i];if(!x)return '';return `<p style="margin:6px 0;font-size:15px"><b>Valor:</b> ${x[1]!=null?R$(x[1])+' no Brasil ('+x[2]+' anúncio'+(x[2]>1?'s':'')+')':'sem anúncio no Brasil'} · ${x[3]!=null?GBP2(x[3])+' no Reino Unido ('+x[4]+' venda'+(x[4]>1?'s':'')+')':'sem venda no Reino Unido'}</p>`})()}<div class="lnk" style="margin:10px 0 16px">${links(r)}</div><div class="ctrl"><button class="btn big" data-play="${r.i}">▶ Ouvir no YouTube</button><button class="btn" id="dstar">${STAR.has(r.id)?'★ Tirar de Quero ouvir':'☆ Quero ouvir'}</button><button class="btn" id="dart">Ver artista</button></div></div>`;
 $('dstar').onclick=()=>{toggleStar(r.id);openRec(i)};$('dart').onclick=()=>{$('dlg').close();$('aq').value=r.a;go('artistas',true)};
 if(!$('dlg').open)$('dlg').showModal()}
 $('dx').onclick=()=>$('dlg').close();$('dlg').addEventListener('click',e=>{if(e.target==$('dlg'))$('dlg').close()});
@@ -382,7 +415,7 @@ let CUR=null;
 function show(r){if(!r)return;CUR=r;const l=$('lbl');l.className='lbl'+(r.c?' cv':'');l.setAttribute('style',r.c?covStyle(r):'background-color:'+gc(r.g));$('lt').textContent=title(r);$('la').textContent=artist(r);$('dt').textContent=title(r);$('da').textContent=artist(r);
 const dc=$('dcov');dc.setAttribute('style',r.c?covStyle(r):'');dc.innerHTML=r.c?'':gen(r);
 $('dtags').innerHTML=[r.y||'ano em branco',r.o=='Nac'?'Nacional':r.o=='Imp'?'Importado':'',r.g,r.y?(NOW-r.y)+' anos':''].filter(Boolean).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
-$('dsp').href=spq(r);$('dyt').dataset.play=r.i}
+$('dsp').href=spq(r);$('dsp').dataset.sp=r.i;$('dyt').dataset.play=r.i}
 $('dcov').addEventListener('click',()=>CUR&&openRec(CUR.i));
 function draw(anim){const p=pool();$('dpool').textContent=p.length?`Sorteio entre ${fmt(p.length)} discos`:'Nenhum disco com esses filtros';if(!p.length)return;const r=p[Math.random()*p.length|0];if(anim){const d=$('deck');d.classList.remove('spin');void d.offsetWidth;d.classList.add('spin');setTimeout(()=>show(r),550)}else show(r)}
 
@@ -496,19 +529,41 @@ $('vrows').innerHTML=list.slice(0,VLIM).map(r=>{const x=VBY[r.i];return `<tr><td
 $('vmore').hidden=list.length<=VLIM}
 ['vq','vs','vf'].forEach(id=>$(id).addEventListener('input',()=>{VLIM=100;vtable()}));$('vmore').onclick=()=>{VLIM+=200;vtable()};
 
-/* player */
-let YT={};
-function play(i){const r=D[i];if(!r)return;const y=YT[norm(r.a)+'|'+norm(r.t)];
- if(!y){const dz=r.c&&(r.c[4]||((r.c[3]||'').match(/album\/(\d+)/)||[])[1]);
-  if(dz){$('pv').innerHTML=`<iframe src="https://widget.deezer.com/widget/dark/album/${encodeURIComponent(dz)}" allow="encrypted-media; clipboard-write" title="Player Deezer"></iframe>`;$('pt').textContent=title(r)+' · '+artist(r);$('ps').textContent='Prévia no Deezer (faixas completas para quem tem conta)';$('psp').href=spq(r);$('pyt').href='https://www.youtube.com/results?search_query='+qs(r);$('player').hidden=false;document.body.classList.add('playing');if($('dlg').open)$('dlg').close();return}
-  window.open('https://www.youtube.com/results?search_query='+qs(r),'_blank');return}
- const src=y[0]=='p'?`https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(y[1])}&autoplay=1`:`https://www.youtube-nocookie.com/embed/${encodeURIComponent(y[1])}?autoplay=1&rel=0`;
- $('pv').innerHTML=`<iframe src="${esc(src)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Player"></iframe>`;
- $('pt').textContent=title(r)+' · '+artist(r);$('ps').textContent=y[2]+(y[4]==3?' · álbum completo':y[4]==2?' · playlist do álbum':y[4]==1?' · faixa do disco':' · vídeo do artista');
- $('psp').href=spq(r);$('pyt').href='https://www.youtube.com/results?search_query='+qs(r);$('player').hidden=false;document.body.classList.add('playing');
- if($('dlg').open)$('dlg').close()}
-$('px').onclick=()=>{$('pv').innerHTML='';$('player').hidden=true;document.body.classList.remove('playing')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){e.preventDefault();e.stopPropagation();play(+b.dataset.play)}},true);
+/* player: abre no YouTube/Spotify e deixa o disco girando */
+let YT={},NBYT={};
+const nm=s=>s.replace(/^(.*), The$/,'The $1');
+function ytUrl(r){const y=YT[norm(r.a)+'|'+norm(r.t)];if(y){const E=encodeURIComponent;if(y[0]!='p')return 'https://www.youtube.com/watch?v='+E(y[1]);return y[5]?'https://www.youtube.com/watch?v='+E(y[5])+'&list='+E(y[1]):'https://www.youtube.com/playlist?list='+E(y[1])}return ytq(nm(r.a)+' '+r.t+' full album')}
+function spinOn(o){const d=$('deck');d.classList.remove('spin');d.classList.add('playing');const nl=$('nl');nl.setAttribute('style',o.lbl||'');$('nt').textContent=o.t;$('ns').textContent=o.s;const ny=$('nyt');ny.href=o.url;ny.title=ny.ariaLabel=o.again;$('now').hidden=false;if($('dlg').open)$('dlg').close()}
+function spinOff(){$('deck').classList.remove('playing');$('now').hidden=true}
+$('nx').onclick=spinOff;
+function recLbl(r){return r.c?covStyle(r):'background-color:'+gc(r.g)}
+function play(i,via){const r=D[i];if(!r)return;show(r);const sp=via=='sp';const url=sp?spq(r):ytUrl(r);
+ if(!sp)window.open(url,'_blank');
+ spinOn({lbl:recLbl(r),t:title(r),s:artist(r)+(sp?' · tocando no Spotify':' · tocando no YouTube'),url,again:sp?'Abrir no Spotify de novo':'Abrir no YouTube de novo'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b){e.preventDefault();e.stopPropagation();play(+b.dataset.play);return}
+ const s=e.target.closest('a[data-sp]');if(s){play(+s.dataset.sp,'sp');return}
+ const n=e.target.closest('[data-nbp]');if(n){e.preventDefault();e.stopPropagation();nbPlay(+n.dataset.nbp,n.dataset.via)}},true);
+
+/* novas bandas */
+const NB=[["Greta Van Fleet", "EUA", "Hard rock", "Voz aguda e riffs que lembram o Led Zeppelin do começo.", ["Led Zeppelin"]], ["Rival Sons", "EUA", "Hard rock", "Hard rock cru, gravado quase ao vivo no estúdio.", ["Led Zeppelin", "Free", "Bad Company"]], ["The Struts", "Reino Unido", "Hard rock", "Glam rock teatral, com refrão feito para estádio.", ["Queen", "David Bowie", "Def Leppard"]], ["Dirty Honey", "EUA", "Hard rock", "Rock de bar, com guitarra afiada e muito groove.", ["Aerosmith", "AC/DC"]], ["Airbourne", "Austrália", "Hard rock", "Hard rock direto ao ponto, na escola dos irmãos Young.", ["AC/DC", "Nazareth"]], ["Royal Blood", "Reino Unido", "Hard rock", "Só baixo e bateria, mas com o peso de uma banda inteira.", ["Deep Purple", "Black Sabbath"]], ["Ghost", "Suécia", "Hard rock", "Heavy melódico e teatral, com muito órgão.", ["Blue Oyster Cult", "Uriah Heep"]], ["Graveyard", "Suécia", "Hard rock", "Hard rock setentista, com timbres de época.", ["Black Sabbath", "UFO", "Thin Lizzy"]], ["Blues Pills", "Suécia", "Blues", "Blues rock psicodélico com uma vocalista poderosa.", ["Fleetwood Mac", "Janis Joplin", "Cream"]], ["Larkin Poe", "EUA", "Blues", "Duas irmãs, slide guitar e blues rock sulista.", ["Allman Brothers Band, The", "Rory Gallagher"]], ["Blackberry Smoke", "EUA", "Blues", "Southern rock clássico, com guitarras gêmeas.", ["Lynyrd Skynyrd", "Allman Brothers Band, The", "Eagles"]], ["Marcus King", "EUA", "Blues", "Guitarra quente e voz de soul do sul dos EUA.", ["Allman Brothers Band, The", "Robin Trower"]], ["Gary Clark Jr.", "EUA", "Blues", "Blues misturado com rock e soul, guitarra cheia de fuzz.", ["Jimi Hendrix", "B B King"]], ["Christone \"Kingfish\" Ingram", "EUA", "Blues", "Jovem guitarrista do Mississippi, blues tradicional.", ["B B King", "Eric Clapton"]], ["Samantha Fish", "EUA", "Blues", "Blues rock com slide e muita atitude.", ["Rory Gallagher", "Savoy Brown"]], ["Joe Bonamassa", "EUA", "Blues", "Blues rock virtuoso, herdeiro direto dos britânicos dos anos 60.", ["Rory Gallagher", "Eric Clapton", "Jeff Beck"]], ["Steven Wilson", "Reino Unido", "Progressivo", "Rock progressivo moderno, com produção impecável.", ["Pink Floyd", "King Crimson", "Yes"]], ["Haken", "Reino Unido", "Progressivo", "Prog técnico, com melodia e humor.", ["Genesis", "Rush", "Gentle Giant"]], ["Big Big Train", "Reino Unido", "Progressivo", "Prog pastoral inglês, com flautas e mellotron.", ["Genesis", "Camel"]], ["Wobbler", "Noruega", "Progressivo", "Prog sinfônico com sabor de 1973.", ["Yes", "Gentle Giant"]], ["Tame Impala", "Austrália", "Progressivo", "Psicodelia de estúdio, cheia de camadas.", ["Beatles, The", "Pink Floyd", "Supertramp"]], ["King Gizzard & the Lizard Wizard", "Austrália", "Progressivo", "Psicodelia sem freio: de flauta a heavy metal.", ["Jethro Tull", "Black Sabbath", "King Crimson"]], ["Jungle", "Reino Unido", "Soul e pop", "Disco e soul modernos, com falsete e groove.", ["Bee Gees", "Donna Summer", "Earth Wind & Fire"]], ["Parcels", "Austrália", "Soul e pop", "Pop suave e dançante, com harmonias vocais.", ["Bee Gees", "Steely Dan", "Electric Light Orchestra"]], ["Michael Kiwanuka", "Reino Unido", "Soul e pop", "Soul setentista com guitarras longas e climas de Floyd.", ["Otis Redding", "Pink Floyd"]], ["Leon Bridges", "EUA", "Soul e pop", "Soul retrô, voz macia, cara de disco dos anos 60.", ["Otis Redding"]], ["Lake Street Dive", "EUA", "Soul e pop", "Pop com soul e jazz, vocal marcante.", ["Fleetwood Mac", "Steely Dan"]], ["The War on Drugs", "EUA", "Soul e pop", "Rock de estrada, guitarras e sintetizadores.", ["Dire Straits", "Bruce Springsteen", "Tom Petty And The Heartbreakers"]], ["Fleet Foxes", "EUA", "Soul e pop", "Folk com harmonias vocais em várias vozes.", ["Crosby, Still & Nash", "Neil Young"]], ["Fontaines D.C.", "Irlanda", "Pós-punk", "Pós-punk irlandês, sombrio e poético.", ["Smiths, The", "Joy Division", "Echo & The Bunnymen"]], ["IDLES", "Reino Unido", "Pós-punk", "Punk barulhento e com coração.", ["Clash, The", "Ramones"]], ["Wet Leg", "Reino Unido", "Pós-punk", "Rock alternativo irônico e grudento.", ["Blondie", "Talking Heads", "Pretenders"]], ["The Last Dinner Party", "Reino Unido", "Pós-punk", "Pop barroco e teatral, com cara de anos 70.", ["Queen", "Roxy Music", "David Bowie"]], ["Snarky Puppy", "EUA", "Jazz e instrumental", "Fusion com big band, groove e solos.", ["George Benson", "Santana"]], ["Khruangbin", "EUA", "Jazz e instrumental", "Groove instrumental psicodélico, relaxado.", ["Santana", "Pink Floyd"]], ["Kamasi Washington", "EUA", "Jazz e instrumental", "Jazz épico, com coro e orquestra.", ["George Benson"]], ["GoGo Penguin", "Reino Unido", "Jazz e instrumental", "Trio de piano com batida eletrônica.", ["Jean Michel Jarre", "Mike Oldfield"]], ["Boogarins", "Brasil", "Brasil", "Psicodelia de Goiânia, com guitarras viajantes.", ["Beatles, The", "Pink Floyd"]], ["O Terno", "Brasil", "Brasil", "Rock paulistano com melodia sessentista.", ["Beatles, The", "Kinks, The"]], ["Black Pantera", "Brasil", "Brasil", "Hard rock e punk pesado de Uberaba.", ["Clash, The", "Motor Head"]], ["Ana Frango Elétrico", "Brasil", "Brasil", "Pop e MPB cheios de arranjos e soul.", ["Steely Dan", "Roxy Music"]], ["Bala Desejo", "Brasil", "Brasil", "MPB ensolarada, herdeira dos anos 70.", ["Santana"]]];
+let NBF='';const NBPIC=(()=>{try{return JSON.parse(localStorage.getItem('nb-pic')||'{}')}catch(e){return {}}})();
+function nbUrl(b,sp){const n=b[0];if(sp)return 'spotify:search:'+encodeURIComponent(n);const y=NBYT[n];return y?'https://www.youtube.com/watch?v='+encodeURIComponent(y[0]):ytq(n+' official music video')}
+function nbPlay(i,via){const b=NB[i];if(!b)return;const sp=via=='sp',url=nbUrl(b,sp);if(sp)location.href=url;else window.open(url,'_blank');
+ const pic=NBPIC[b[0]],l=$('lbl');l.className='lbl'+(pic?' cv':'');l.setAttribute('style',pic?`background-image:url(${encodeURI(pic)});background-size:cover;background-position:center`:'background-color:#e5482f');$('lt').textContent=b[0];$('la').textContent=b[1];
+ spinOn({lbl:pic?`background-image:url(${encodeURI(pic)})`:'',t:b[0],s:(sp?'Tocando no Spotify':'Tocando no YouTube')+' · nova banda',url,again:sp?'Abrir no Spotify de novo':'Abrir no YouTube de novo'})}
+const ANAMES=()=>new Set(D.map(r=>r.a));
+function nbRender(){const an=ANAMES(),list=NB.map((b,i)=>[b,i]).filter(([b])=>!NBF||b[2]==NBF);
+ $('nbgrid').innerHTML=list.map(([b,i])=>{const pic=NBPIC[b[0]];return `<article class="nbc"><div class="nbh"><span class="nbp" data-pic="${esc(b[0])}" style="${pic?`background-image:url(${esc(encodeURI(pic))})`:''}">${pic?'':esc(b[0][0])}</span><div><b>${esc(b[0])}</b><span>${esc(b[1])} · ${esc(b[2])}</span></div></div><p>${esc(b[3])}</p><div class="nbl">Lembra: ${b[4].map(a=>an.has(a)?`<button data-art="${esc(a)}">${esc(nm(a))}</button>`:esc(nm(a))).join(', ')}</div><div class="ctrl"><button class="btn big" data-nbp="${i}">▶ YouTube</button><a class="btn" href="${esc(nbUrl(b,1))}" data-nbp="${i}" data-via="sp">Spotify</a></div></article>`}).join('');
+ nbPics()}
+function nbPics(){const need=NB.map(b=>b[0]).filter(n=>!(n in NBPIC));let k=0;
+ const next=()=>{const n=need[k++];if(!n)return;const cb='nbcb'+Math.random().toString(36).slice(2);const sc=document.createElement('script');const to=setTimeout(()=>{delete window[cb];sc.remove();next()},8000);
+  window[cb]=d=>{clearTimeout(to);delete window[cb];sc.remove();const x=(d.data||[]).find(a=>norm(a.name)==norm(n))||(d.data||[])[0];NBPIC[n]=x?x.picture_medium:'';try{localStorage.setItem('nb-pic',JSON.stringify(NBPIC))}catch(e){}
+   document.querySelectorAll('.nbp[data-pic]').forEach(el=>{if(el.dataset.pic==n&&NBPIC[n]){el.style.backgroundImage=`url(${encodeURI(NBPIC[n])})`;el.textContent=''}});next()};
+  sc.src='https://api.deezer.com/search/artist?q='+encodeURIComponent(n)+'&output=jsonp&callback='+cb;document.body.appendChild(sc)};
+ next();next()}
+$('nbchips').innerHTML=['', ...new Set(NB.map(b=>b[2]))].map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g==NBF}">${g||'Todas'}</button>`).join('');
+$('nbchips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;NBF=c.dataset.g;$('nbchips').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==c));nbRender()});
+$('nbgrid').addEventListener('click',e=>{const a=e.target.closest('[data-art]');if(a){go('artistas',true);$('aq').value=a.dataset.art;acard(a.dataset.art)}});
 /* adicionar discos */
 const REPO_EDIT=(()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/);if(!m)return '';const seg=location.pathname.split('/').filter(Boolean)[0];return seg?`https://github.com/${m[1]}/${seg}/edit/main/acervo.csv`:`https://github.com/${m[1]}/${m[1]}.github.io/edit/main/acervo.csv`})();
 let BASEN=0,ADDC={},CSVHEAD='';
@@ -573,7 +628,7 @@ $('aq').value=top[0][0];
 const withC=D.filter(r=>r.c);const pl=withC.length?withC:D;show(pl[Math.random()*pl.length|0]);$('dpool').textContent=`Sorteio entre ${fmt(D.length)} discos`;
 table();valor();go(location.hash.slice(1));setTimeout(health,30)}
 
-Promise.all([fetch('acervo.csv').then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('covers.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('valor.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('yt.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([t,c,v,y])=>{SH=c.grid||10;COV=c.map||{};VAL=v;YT=y||{};BASEN=parse(t).slice(1).filter(r=>r.length>=5).length;CSVHEAD=t;const add=getAdded();ADDC={};add.forEach(x=>{if(x.c)ADDC[norm(x.a)+'|'+norm(x.t)]=x.c});boot(t.replace(/\s*$/,'\r\n')+add.map(csvLine).join('\r\n'))}).catch(()=>{$('dt').textContent='Não foi possível carregar a planilha'});
+Promise.all([fetch('acervo.csv').then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('covers.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('valor.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('yt.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([t,c,v,y])=>{SH=c.grid||10;COV=c.map||{};VAL=v;YT=y||{};NBYT=YT.__novas||{};BASEN=parse(t).slice(1).filter(r=>r.length>=5).length;CSVHEAD=t;const add=getAdded();ADDC={};add.forEach(x=>{if(x.c)ADDC[norm(x.a)+'|'+norm(x.t)]=x.c});boot(t.replace(/\s*$/,'\r\n')+add.map(csvLine).join('\r\n'));nbRender()}).catch(()=>{$('dt').textContent='Não foi possível carregar a planilha'});
 }
 </script>
 </body>
