@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, a family collection shown with pride
    IDEA a record label and a shop crate: cobalt sleeves, label colours per genre, records you flip through
@@ -192,22 +193,67 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 .toast.on{opacity:1}
 @media(max-width:900px){.hgrid,.two,.artist{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}.lbl b{font-size:clamp(10px,2.6vw,16px)}.lbl span{font-size:clamp(8px,1.7vw,11px)}}
 @media(max-width:600px){header.top b{font-size:19px;padding:10px 0 0}.tabs{width:100%}.tabs{justify-content:space-between}.tabs button{padding:0 4px;font-size:14px;min-height:46px}.lbl:not(.cv) b,.lbl:not(.cv) span{display:none}.drawn{grid-template-columns:minmax(0,1fr)}.sl{display:none}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:8px;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:1px 0}.stack td.s{grid-row:span 7}.wall{grid-template-columns:repeat(2,minmax(0,1fr))}.dlg{grid-template-columns:minmax(0,1fr)}.dlg .art{width:60%}.heat{font-size:12px}.heat .c{height:28px}}
+.btn .ic{width:18px;height:18px;flex:none}
+
+.va header.top{background:#09090b;border-bottom:3px solid #e1251b}
+.va .tabs button[aria-selected=true]{border-bottom-color:#ffb400}
+.va .stage{background:radial-gradient(60% 70% at 78% 0%,#e1251b55,transparent 70%),radial-gradient(40% 60% at 15% 0%,#ffb40033,transparent 70%),linear-gradient(#0d0d10,#060607);color:#f3efe6;padding-bottom:0;position:relative;overflow:hidden}
+.va .stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,#ffffff05 0 2px,transparent 2px 9px);pointer-events:none}
+.va .onair{font:600 15px Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffb400;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.va .onair .dot{width:12px;height:12px;border-radius:50%;background:#e1251b;box-shadow:0 0 0 4px #e1251b44;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.va .hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+.va h1{font:400 clamp(48px,7.4vw,104px)/.9 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;margin:0;overflow-wrap:anywhere;text-shadow:0 4px 0 #e1251b}
+.va .who{font:600 clamp(20px,2.2vw,28px) Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#ffb400;margin-top:14px}
+.va .tag{border-color:#f3efe655;font-family:Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.va .btn{border-radius:6px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;font-size:16px;border:0;min-height:50px}
+.va .btn .ic{width:20px;height:20px}
+.va .btn.yt{background:#e1251b;color:#fff}.va .btn.sp{background:#1db954;color:#06200f}.va .btn.rnd{background:transparent;color:#f3efe6;box-shadow:inset 0 0 0 2px #f3efe6aa}
+.va .pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed #f3efe633}
+.va .pick span{font:600 13px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-right:4px}
+.va .hero select{background:#ffffff10;border-color:#ffffff33;border-radius:6px;color:#f3efe6}
+.va .kick{opacity:.6;margin-top:8px}
+.va .stagedeck{position:relative;padding:20px 0 30px 70px}
+.va .stagedeck .art.sl{position:absolute;left:0;top:0;width:52%;rotate:-7deg;z-index:0;box-shadow:0 20px 40px #000c}
+.va .stagedeck .deck{position:relative;z-index:1;box-shadow:0 30px 60px #000d,0 0 0 1px #ffffff14;background:linear-gradient(160deg,#1b1b1f,#0c0c0e)}
+.va .figs{position:relative;margin-top:clamp(28px,4vw,48px);border:0;background:#e1251b;color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));padding:0 max(5vw,16px)}
+.va .figs div{padding:14px 14px 16px;position:relative}
+.va .figs div+div::before{content:"★";position:absolute;left:-6px;top:22px;color:#ffb400;font-size:14px}
+.va .figs .num{font:400 clamp(24px,2.6vw,36px) Anton,sans-serif}
+.va .figs small{font:600 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;opacity:1}
+@media(max-width:900px){.va .hgrid{grid-template-columns:1fr}.va .stagedeck{order:-1;padding:14px 0 10px 34px}.va .stagedeck .art.sl{display:block;width:46%}}
+@media(max-width:600px){.va .figs{grid-template-columns:repeat(2,1fr)}.va .figs div+div::before{display:none}.va h1{font-size:clamp(40px,12vw,64px)}}
 </style>
 </head>
-<body>
+<body class="va">
 <header class="top">
   <b>Acervo de Vinis</b>
   <nav class="tabs" role="tablist" aria-label="Seções" id="tabs">
-    <button role="tab" data-t="inicio">Início</button><button role="tab" data-t="catalogo">Catálogo</button><button role="tab" data-t="artistas">Artistas</button><button role="tab" data-t="novas">Novas bandas</button><button role="tab" data-t="numeros">Números</button><button role="tab" data-t="valor">Valor</button><button role="tab" data-t="arrumacao">Arrumação</button>
+    <button role="tab" data-t="inicio">Início</button><button role="tab" data-t="catalogo">Catálogo</button><button role="tab" data-t="artistas">Artistas</button><button role="tab" data-t="numeros">Números</button><button role="tab" data-t="valor">Valor</button><button role="tab" data-t="arrumacao">Arrumação</button>
   </nav>
 </header>
 
 <main>
 <section data-p="inicio" role="tabpanel">
-  <div class="hero band">
+  <div class="hero band stage">
     <div class="wrap">
+      <div class="onair"><span class="dot"></span> Tocando agora no acervo</div>
       <div class="hgrid">
-        <div class="deck" id="deck" aria-hidden="true">
+        <div class="txt">
+          <h1 id="dt">Acervo de vinis</h1>
+          <div class="who" id="da"></div>
+          <div class="tags" id="dtags"></div>
+          <div class="ctrl"><button class="btn yt" id="dyt"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg> Ouvir no YouTube</button>
+<a class="btn sp" id="dsp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg> Ouvir no Spotify</a>
+<button class="btn rnd" id="draw"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 4h16v16H4z"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg> Sortear outro</button></div>
+          <div class="pick"><span>Sortear entre</span><select id="sd" aria-label="Década do sorteio"></select>
+<select id="sg" aria-label="Gênero do sorteio"></select>
+<select id="so" aria-label="Origem do sorteio"><option value="">Nacional e importado</option><option value="Nac">Só nacionais</option><option value="Imp">Só importados</option></select></div>
+          <div class="kick" id="dpool"></div>
+        </div>
+        <div class="stagedeck">
+          <span class="art sl" id="dcov" title="Ver o disco"></span>
+          <div class="deck" id="deck" aria-hidden="true">
           <svg viewBox="0 0 590 500"><defs>
             <radialGradient id="sheen" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".5" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
           </defs>
@@ -221,27 +267,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
           </svg>
           <div class="lbl" id="lbl"><b id="lt"></b><span id="la"></span></div>
         </div>
-        <div>
-          <div class="kick">O que ouvir hoje? Um disco sorteado do acervo.</div>
-          <div class="drawn" style="margin-top:14px">
-            <span class="art sl" id="dcov" title="Ver o disco"></span>
-            <div><h1 id="dt">Acervo de vinis</h1><div class="who" id="da"></div><div class="tags" id="dtags"></div></div>
-          </div>
-          <div class="ctrl">
-            <button class="btn big" id="draw">Sortear outro</button>
-            <button class="btn ghost" id="dyt">▶ Ouvir no YouTube</button>
-            <a class="btn ghost" id="dsp">Abrir no Spotify</a>
-          </div>
-          <div class="ctrl">
-            <select id="sd" aria-label="Década do sorteio"></select>
-            <select id="sg" aria-label="Gênero do sorteio"></select>
-            <select id="so" aria-label="Origem do sorteio"><option value="">Nacional e importado</option><option value="Nac">Só nacionais</option><option value="Imp">Só importados</option></select>
-          </div>
-          <div class="kick" id="dpool" style="margin-top:10px"></div>
         </div>
       </div>
-      <div class="figs" id="figs"></div>
     </div>
+    <div class="figs" id="figs"></div>
   </div>
   <div class="band">
     <div class="wrap">
@@ -283,14 +312,6 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
         <div id="acard" style="margin-top:18px"></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section data-p="novas" role="tabpanel" class="band" hidden>
-  <div class="wrap">
-    <div class="head"><div><h2>Novas bandas</h2><p>Bandas mais recentes com o som do acervo. Cada uma mostra de quem ela lembra na coleção; clique no nome para ver esses discos.</p></div></div>
-    <div class="chips" id="nbchips"></div>
-    <div class="nbgrid" id="nbgrid"></div>
   </div>
 </section>
 
@@ -379,7 +400,7 @@ const artist=r=>r.a||'Artista sem nome';
 const qs=r=>encodeURIComponent((r.a.replace(/^(.*), The$/,'The $1')+' '+r.t).trim());
 const spq=r=>'spotify:search:'+qs(r);
 const ytq=q=>'https://duckduckgo.com/?q='+encodeURIComponent('!ducky site:youtube.com '+q);
-const links=r=>`<button class="playl" data-play="${r.i}">▶ YouTube</button><a href="${spq(r)}" data-sp="${r.i}">Spotify (app)</a>${r.c&&r.c[3]?`<a href="${esc(r.c[3])}" target="_blank" rel="noopener">Deezer</a>`:''}<a href="https://www.discogs.com/search/?q=${qs(r)}&type=release" target="_blank" rel="noopener">Discogs</a>`;
+const links=r=>`<button class="playl" data-play="${r.i}">▶ YouTube</button><a href="${spq(r)}" data-sp="${r.i}">Spotify (app)</a><a href="https://www.discogs.com/search/?q=${qs(r)}&type=release" target="_blank" rel="noopener">Discogs</a>`;
 
 /* covers: sprite sheets of SH x SH, cover r.c=[sheet,pos,deezerTitle,link] */
 const covStyle=r=>{if(!r.c)return '';if(r.c[0]==='u')return `background-image:url(${encodeURI(r.c[1])});background-size:cover;background-position:center`;const p=r.c[1],x=p%SH,y=Math.floor(p/SH),k=100/(SH-1);return `background-image:url(covers/s${r.c[0]}.webp);background-size:${SH*100}% ${SH*100}%;background-position:${x*k}% ${y*k}%`};
@@ -394,7 +415,7 @@ const art=(r,small)=>r.c?`<span class="art" style="${covStyle(r)}" role="img" ar
 const sleeve=r=>`<button class="sleeve" data-i="${r.i}">${art(r)}<b>${esc(title(r))}</b><span class="m">${esc(artist(r))}${r.y?' · '+r.y:''}</span></button>`;
 
 /* tabs */
-const TABS=['inicio','catalogo','artistas','novas','numeros','valor','arrumacao'];
+const TABS=['inicio','catalogo','artistas','numeros','valor','arrumacao'];
 function go(t,push){if(!TABS.includes(t))t='inicio';document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!=t);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==t));if(push&&location.hash!='#'+t){try{history.replaceState(null,'','#'+t)}catch(e){}}if(t=='numeros')requestAnimationFrame(ychart);if(t=='artistas')requestAnimationFrame(()=>acard($('aq').value));window.scrollTo(0,0)}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)go(b.dataset.t,true)});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
@@ -419,6 +440,7 @@ $('dsp').href=spq(r);$('dsp').dataset.sp=r.i;$('dyt').dataset.play=r.i}
 $('dcov').addEventListener('click',()=>CUR&&openRec(CUR.i));
 function draw(anim){const p=pool();$('dpool').textContent=p.length?`Sorteio entre ${fmt(p.length)} discos`:'Nenhum disco com esses filtros';if(!p.length)return;const r=p[Math.random()*p.length|0];if(anim){const d=$('deck');d.classList.remove('spin');void d.offsetWidth;d.classList.add('spin');setTimeout(()=>show(r),550)}else show(r)}
 
+window.__pick=t=>show(D.find(r=>r.t==t));
 /* anniversaries */
 let AN=50;
 function crate(){const ys=AN>=1000?AN:NOW-AN,list=D.filter(r=>r.y==ys).sort((a,b)=>(!!b.c-!!a.c)||a.a.localeCompare(b.a));
@@ -544,26 +566,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-play]');if
  const s=e.target.closest('a[data-sp]');if(s){play(+s.dataset.sp,'sp');return}
  const n=e.target.closest('[data-nbp]');if(n){e.preventDefault();e.stopPropagation();nbPlay(+n.dataset.nbp,n.dataset.via)}},true);
 
-/* novas bandas */
-const NB=[["Greta Van Fleet", "EUA", "Hard rock", "Voz aguda e riffs que lembram o Led Zeppelin do começo.", ["Led Zeppelin"]], ["Rival Sons", "EUA", "Hard rock", "Hard rock cru, gravado quase ao vivo no estúdio.", ["Led Zeppelin", "Free", "Bad Company"]], ["The Struts", "Reino Unido", "Hard rock", "Glam rock teatral, com refrão feito para estádio.", ["Queen", "David Bowie", "Def Leppard"]], ["Dirty Honey", "EUA", "Hard rock", "Rock de bar, com guitarra afiada e muito groove.", ["Aerosmith", "AC/DC"]], ["Airbourne", "Austrália", "Hard rock", "Hard rock direto ao ponto, na escola dos irmãos Young.", ["AC/DC", "Nazareth"]], ["Royal Blood", "Reino Unido", "Hard rock", "Só baixo e bateria, mas com o peso de uma banda inteira.", ["Deep Purple", "Black Sabbath"]], ["Ghost", "Suécia", "Hard rock", "Heavy melódico e teatral, com muito órgão.", ["Blue Oyster Cult", "Uriah Heep"]], ["Graveyard", "Suécia", "Hard rock", "Hard rock setentista, com timbres de época.", ["Black Sabbath", "UFO", "Thin Lizzy"]], ["Blues Pills", "Suécia", "Blues", "Blues rock psicodélico com uma vocalista poderosa.", ["Fleetwood Mac", "Janis Joplin", "Cream"]], ["Larkin Poe", "EUA", "Blues", "Duas irmãs, slide guitar e blues rock sulista.", ["Allman Brothers Band, The", "Rory Gallagher"]], ["Blackberry Smoke", "EUA", "Blues", "Southern rock clássico, com guitarras gêmeas.", ["Lynyrd Skynyrd", "Allman Brothers Band, The", "Eagles"]], ["Marcus King", "EUA", "Blues", "Guitarra quente e voz de soul do sul dos EUA.", ["Allman Brothers Band, The", "Robin Trower"]], ["Gary Clark Jr.", "EUA", "Blues", "Blues misturado com rock e soul, guitarra cheia de fuzz.", ["Jimi Hendrix", "B B King"]], ["Christone \"Kingfish\" Ingram", "EUA", "Blues", "Jovem guitarrista do Mississippi, blues tradicional.", ["B B King", "Eric Clapton"]], ["Samantha Fish", "EUA", "Blues", "Blues rock com slide e muita atitude.", ["Rory Gallagher", "Savoy Brown"]], ["Joe Bonamassa", "EUA", "Blues", "Blues rock virtuoso, herdeiro direto dos britânicos dos anos 60.", ["Rory Gallagher", "Eric Clapton", "Jeff Beck"]], ["Steven Wilson", "Reino Unido", "Progressivo", "Rock progressivo moderno, com produção impecável.", ["Pink Floyd", "King Crimson", "Yes"]], ["Haken", "Reino Unido", "Progressivo", "Prog técnico, com melodia e humor.", ["Genesis", "Rush", "Gentle Giant"]], ["Big Big Train", "Reino Unido", "Progressivo", "Prog pastoral inglês, com flautas e mellotron.", ["Genesis", "Camel"]], ["Wobbler", "Noruega", "Progressivo", "Prog sinfônico com sabor de 1973.", ["Yes", "Gentle Giant"]], ["Tame Impala", "Austrália", "Progressivo", "Psicodelia de estúdio, cheia de camadas.", ["Beatles, The", "Pink Floyd", "Supertramp"]], ["King Gizzard & the Lizard Wizard", "Austrália", "Progressivo", "Psicodelia sem freio: de flauta a heavy metal.", ["Jethro Tull", "Black Sabbath", "King Crimson"]], ["Jungle", "Reino Unido", "Soul e pop", "Disco e soul modernos, com falsete e groove.", ["Bee Gees", "Donna Summer", "Earth Wind & Fire"]], ["Parcels", "Austrália", "Soul e pop", "Pop suave e dançante, com harmonias vocais.", ["Bee Gees", "Steely Dan", "Electric Light Orchestra"]], ["Michael Kiwanuka", "Reino Unido", "Soul e pop", "Soul setentista com guitarras longas e climas de Floyd.", ["Otis Redding", "Pink Floyd"]], ["Leon Bridges", "EUA", "Soul e pop", "Soul retrô, voz macia, cara de disco dos anos 60.", ["Otis Redding"]], ["Lake Street Dive", "EUA", "Soul e pop", "Pop com soul e jazz, vocal marcante.", ["Fleetwood Mac", "Steely Dan"]], ["The War on Drugs", "EUA", "Soul e pop", "Rock de estrada, guitarras e sintetizadores.", ["Dire Straits", "Bruce Springsteen", "Tom Petty And The Heartbreakers"]], ["Fleet Foxes", "EUA", "Soul e pop", "Folk com harmonias vocais em várias vozes.", ["Crosby, Still & Nash", "Neil Young"]], ["Fontaines D.C.", "Irlanda", "Pós-punk", "Pós-punk irlandês, sombrio e poético.", ["Smiths, The", "Joy Division", "Echo & The Bunnymen"]], ["IDLES", "Reino Unido", "Pós-punk", "Punk barulhento e com coração.", ["Clash, The", "Ramones"]], ["Wet Leg", "Reino Unido", "Pós-punk", "Rock alternativo irônico e grudento.", ["Blondie", "Talking Heads", "Pretenders"]], ["The Last Dinner Party", "Reino Unido", "Pós-punk", "Pop barroco e teatral, com cara de anos 70.", ["Queen", "Roxy Music", "David Bowie"]], ["Snarky Puppy", "EUA", "Jazz e instrumental", "Fusion com big band, groove e solos.", ["George Benson", "Santana"]], ["Khruangbin", "EUA", "Jazz e instrumental", "Groove instrumental psicodélico, relaxado.", ["Santana", "Pink Floyd"]], ["Kamasi Washington", "EUA", "Jazz e instrumental", "Jazz épico, com coro e orquestra.", ["George Benson"]], ["GoGo Penguin", "Reino Unido", "Jazz e instrumental", "Trio de piano com batida eletrônica.", ["Jean Michel Jarre", "Mike Oldfield"]], ["Boogarins", "Brasil", "Brasil", "Psicodelia de Goiânia, com guitarras viajantes.", ["Beatles, The", "Pink Floyd"]], ["O Terno", "Brasil", "Brasil", "Rock paulistano com melodia sessentista.", ["Beatles, The", "Kinks, The"]], ["Black Pantera", "Brasil", "Brasil", "Hard rock e punk pesado de Uberaba.", ["Clash, The", "Motor Head"]], ["Ana Frango Elétrico", "Brasil", "Brasil", "Pop e MPB cheios de arranjos e soul.", ["Steely Dan", "Roxy Music"]], ["Bala Desejo", "Brasil", "Brasil", "MPB ensolarada, herdeira dos anos 70.", ["Santana"]]];
-let NBF='';const NBPIC=(()=>{try{return JSON.parse(localStorage.getItem('nb-pic')||'{}')}catch(e){return {}}})();
-function nbUrl(b,sp){const n=b[0];if(sp)return 'spotify:search:'+encodeURIComponent(n);const y=NBYT[n];return y?'https://www.youtube.com/watch?v='+encodeURIComponent(y[0]):ytq(n+' official music video')}
-function nbPlay(i,via){const b=NB[i];if(!b)return;const sp=via=='sp',url=nbUrl(b,sp);if(sp)location.href=url;else window.open(url,'_blank');
- const pic=NBPIC[b[0]],l=$('lbl');l.className='lbl'+(pic?' cv':'');l.setAttribute('style',pic?`background-image:url(${encodeURI(pic)});background-size:cover;background-position:center`:'background-color:#e5482f');$('lt').textContent=b[0];$('la').textContent=b[1];
- spinOn({lbl:pic?`background-image:url(${encodeURI(pic)})`:'',t:b[0],s:(sp?'Tocando no Spotify':'Tocando no YouTube')+' · nova banda',url,again:sp?'Abrir no Spotify de novo':'Abrir no YouTube de novo'})}
-const ANAMES=()=>new Set(D.map(r=>r.a));
-function nbRender(){const an=ANAMES(),list=NB.map((b,i)=>[b,i]).filter(([b])=>!NBF||b[2]==NBF);
- $('nbgrid').innerHTML=list.map(([b,i])=>{const pic=NBPIC[b[0]];return `<article class="nbc"><div class="nbh"><span class="nbp" data-pic="${esc(b[0])}" style="${pic?`background-image:url(${esc(encodeURI(pic))})`:''}">${pic?'':esc(b[0][0])}</span><div><b>${esc(b[0])}</b><span>${esc(b[1])} · ${esc(b[2])}</span></div></div><p>${esc(b[3])}</p><div class="nbl">Lembra: ${b[4].map(a=>an.has(a)?`<button data-art="${esc(a)}">${esc(nm(a))}</button>`:esc(nm(a))).join(', ')}</div><div class="ctrl"><button class="btn big" data-nbp="${i}">▶ YouTube</button><a class="btn" href="${esc(nbUrl(b,1))}" data-nbp="${i}" data-via="sp">Spotify</a></div></article>`}).join('');
- nbPics()}
-function nbPics(){const need=NB.map(b=>b[0]).filter(n=>!(n in NBPIC));let k=0;
- const next=()=>{const n=need[k++];if(!n)return;const cb='nbcb'+Math.random().toString(36).slice(2);const sc=document.createElement('script');const to=setTimeout(()=>{delete window[cb];sc.remove();next()},8000);
-  window[cb]=d=>{clearTimeout(to);delete window[cb];sc.remove();const x=(d.data||[]).find(a=>norm(a.name)==norm(n))||(d.data||[])[0];NBPIC[n]=x?x.picture_medium:'';try{localStorage.setItem('nb-pic',JSON.stringify(NBPIC))}catch(e){}
-   document.querySelectorAll('.nbp[data-pic]').forEach(el=>{if(el.dataset.pic==n&&NBPIC[n]){el.style.backgroundImage=`url(${encodeURI(NBPIC[n])})`;el.textContent=''}});next()};
-  sc.src='https://api.deezer.com/search/artist?q='+encodeURIComponent(n)+'&output=jsonp&callback='+cb;document.body.appendChild(sc)};
- next();next()}
-$('nbchips').innerHTML=['', ...new Set(NB.map(b=>b[2]))].map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${g==NBF}">${g||'Todas'}</button>`).join('');
-$('nbchips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;NBF=c.dataset.g;$('nbchips').querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==c));nbRender()});
-$('nbgrid').addEventListener('click',e=>{const a=e.target.closest('[data-art]');if(a){go('artistas',true);$('aq').value=a.dataset.art;acard(a.dataset.art)}});
 /* adicionar discos */
 const REPO_EDIT=(()=>{const m=location.hostname.match(/^([^.]+)\.github\.io$/);if(!m)return '';const seg=location.pathname.split('/').filter(Boolean)[0];return seg?`https://github.com/${m[1]}/${seg}/edit/main/acervo.csv`:`https://github.com/${m[1]}/${m[1]}.github.io/edit/main/acervo.csv`})();
 let BASEN=0,ADDC={},CSVHEAD='';
@@ -628,7 +630,7 @@ $('aq').value=top[0][0];
 const withC=D.filter(r=>r.c);const pl=withC.length?withC:D;show(pl[Math.random()*pl.length|0]);$('dpool').textContent=`Sorteio entre ${fmt(D.length)} discos`;
 table();valor();go(location.hash.slice(1));setTimeout(health,30)}
 
-Promise.all([fetch('acervo.csv').then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('covers.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('valor.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('yt.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([t,c,v,y])=>{SH=c.grid||10;COV=c.map||{};VAL=v;YT=y||{};NBYT=YT.__novas||{};BASEN=parse(t).slice(1).filter(r=>r.length>=5).length;CSVHEAD=t;const add=getAdded();ADDC={};add.forEach(x=>{if(x.c)ADDC[norm(x.a)+'|'+norm(x.t)]=x.c});boot(t.replace(/\s*$/,'\r\n')+add.map(csvLine).join('\r\n'));nbRender()}).catch(()=>{$('dt').textContent='Não foi possível carregar a planilha'});
+Promise.all([fetch('acervo.csv').then(r=>{if(!r.ok)throw 0;return r.text()}),fetch('covers.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('valor.json').then(r=>r.ok?r.json():null).catch(()=>null),fetch('yt.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([t,c,v,y])=>{SH=c.grid||10;COV=c.map||{};VAL=v;YT=y||{};NBYT=YT.__novas||{};BASEN=parse(t).slice(1).filter(r=>r.length>=5).length;CSVHEAD=t;const add=getAdded();ADDC={};add.forEach(x=>{if(x.c)ADDC[norm(x.a)+'|'+norm(x.t)]=x.c});boot(t.replace(/\s*$/,'\r\n')+add.map(csvLine).join('\r\n'))}).catch(()=>{$('dt').textContent='Não foi possível carregar a planilha'});
 }
 </script>
 </body>
